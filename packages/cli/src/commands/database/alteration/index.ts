@@ -46,6 +46,11 @@ export const getAvailableAlterations = async (
 ) => {
   const databaseTimestamp = await getCurrentDatabaseAlterationTimestamp(pool);
 
+  // If database is not initialized, do not return any alterations
+  if (databaseTimestamp === 0) {
+    return [];
+  }
+
   const files = await getAlterationFiles();
 
   return files.filter(({ filename }) =>
